@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hamsika Pongubala — Software Engineer</title>
+<meta name="description" content="Hamsika Pongubala — distributed systems engineer at Microsoft, founder of Ambara." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12151c;
+    --ink-soft:#1b202b;
+    --paper:#f7f5f0;
+    --paper-dim:#eeebe3;
+    --gold:#c9a24b;
+    --gold-soft:#e3cd94;
+    --slate:#8b92a6;
+    --white:#f4f2ec;
+    --line: rgba(244,242,236,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--white);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 32px;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* stitch divider — signature element */
+  .stitch{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin:0 0 28px 0;
+  }
+  .stitch::before, .stitch::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background-image:linear-gradient(to right, var(--line) 50%, transparent 0%);
+    background-size:8px 1px;
+  }
+  .stitch span{white-space:nowrap;}
+
+  /* HERO */
+  header.hero{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, black 20%, transparent 75%);
+  }
+  .hero-inner{position:relative; z-index:1;}
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+  h1.name em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--gold-soft);
+  }
+  .role-line{
+    margin-top:22px;
+    font-size:clamp(1.05rem, 2vw, 1.3rem);
+    color:var(--slate);
+    max-width:560px;
+  }
+  .role-line strong{color:var(--white); font-weight:500;}
+  .hero-links{
+    margin-top:40px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+  }
+  .hero-links a{
+    border-bottom:1px solid var(--line);
+    padding-bottom:3px;
+    transition:border-color 0.2s, color 0.2s;
+  }
+  .hero-links a:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+  section{padding:96px 0;}
+  section + section{border-top:1px solid var(--line);}
+
+  h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(1.6rem, 3.4vw, 2.2rem);
+    margin-bottom:8px;
+  }
+  .section-lede{
+    color:var(--slate);
+    max-width:540px;
+    margin-bottom:48px;
+  }
+
+  /* ABOUT */
+  .about-body{
+    max-width:640px;
+    font-size:1.05rem;
+    color:var(--white);
+  }
+  .about-body p + p{margin-top:18px;}
+
+  /* EXPERIENCE timeline */
+  .timeline{display:flex; flex-direction:column; gap:44px;}
+  .job{display:grid; grid-template-columns:180px 1fr; gap:24px;}
+  .job-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    letter-spacing:0.04em;
+    padding-top:4px;
+  }
+  .job-meta .company{display:block; color:var(--slate); margin-top:4px; font-size:11px;}
+  .job-title{
+    font-family:'Fraunces', serif;
+    font-size:1.25rem;
+    font-weight:500;
+    margin-bottom:10px;
+  }
+  .job ul{list-style:none;}
+  .job li{
+    position:relative;
+    padding-left:18px;
+    color:var(--slate);
+    font-size:0.95rem;
+    margin-bottom:8px;
+  }
+  .job li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--gold);
+  }
+
+  /* PROJECTS */
+  .projects{display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .project{
+    background:var(--ink);
+    padding:36px;
+    display:grid;
+    grid-template-columns:1fr 2fr;
+    gap:28px;
+  }
+  .project.featured{
+    background:var(--ink-soft);
+  }
+  .project-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .project h3{
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    font-weight:500;
+    margin-top:8px;
+  }
+  .project p{color:var(--slate); margin-top:10px; max-width:52ch;}
+  .project .stack{
+    margin-top:16px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--gold-soft);
+  }
+  .project a.plink{
+    display:inline-block;
+    margin-top:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .project a.plink:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+  @media (max-width:720px){
+    .job{grid-template-columns:1fr;}
+    .project{grid-template-columns:1fr;}
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .skill-chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    color:var(--white);
+  }
+
+  /* FOOTER / CONTACT */
+  footer{
+    padding:80px 0 60px;
+  }
+  footer .section-lede{margin-bottom:32px;}
+  .contact-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-family:'Fraunces', serif;
+    font-size:clamp(1.3rem, 3vw, 1.9rem);
+  }
+  .contact-list a{
+    display:inline-block;
+    border-bottom:1px solid transparent;
+    transition:border-color 0.2s, color 0.2s;
+  }
+  .contact-list a:hover{border-color:var(--gold); color:var(--gold-soft);}
+  .footnote{
+    margin-top:64px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--slate);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-reveal].in{
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Seattle, WA</p>
+    <h1 class="name">Hamsika<br><em>Pongubala</em></h1>
+    <p class="role-line">
+      <strong>Software engineer</strong> building distributed systems at Microsoft —
+      currently working on sovereign cloud security. Founder of
+      <strong>Ambara</strong>, an AI fashion assistant, on the side.
+    </p>
+    <div class="hero-links">
+      <a href="https://github.com/hamsikapongubala" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://linkedin.com/in/hamsika-pongubala" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="stitch"><span class="eyebrow">About</span></div>
+    <h2 class="section-title">Systems on one side, style on the other</h2>
+    <div class="about-body" data-reveal>
+      <p>
+        I'm a software engineer with a background in large-scale distributed systems —
+        from compliant data-deletion pipelines handling 10M+ requests a month at Amazon,
+        to edge compute for disconnected environments on AWS Snow, to sovereign cloud
+        security work today at Microsoft.
+      </p>
+      <p>
+        Outside of that, I'm building <strong style="color:var(--gold-soft)">Ambara</strong>,
+        an AI-powered fashion assistant — currently in the experimentation phase. It's the
+        project I'm most excited about right now, and I'm actively looking for the right
+        people to build it with.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="stitch"><span class="eyebrow">Experience</span></div>
+    <h2 class="section-title">Where I've worked</h2>
+    <p class="section-lede">A timeline of teams and problems, roughly newest first.</p>
+
+    <div class="timeline">
+      <div class="job" data-reveal>
+        <div class="job-meta">Present<span class="company">Microsoft</span></div>
+        <div>
+          <div class="job-title">Software Engineer — Sovereign Cloud Security</div>
+          <ul>
+            <li>Working on distributed systems underpinning sovereign cloud security infrastructure.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job" data-reveal>
+        <div class="job-meta">2021 – Microsoft<span class="company">Amazon · Transportation Services</span></div>
+        <div>
+          <div class="job-title">Software Engineer</div>
+          <ul>
+            <li>Designed a distributed system for compliant customer data deletion, handling 10M+ requests/month, using AWS Fargate, DynamoDB, and SQS.</li>
+            <li>Led deprecation of legacy carrier-prioritization APIs with AWS feature gating for seamless transitions.</li>
+            <li>Built a new regional architecture to speed up Glance View for sellers, improving Prime-eligibility measurement in a new marketplace.</li>
+            <li>Implemented batch Scala ETL jobs for daily seller-metrics aggregation, enabling automated Prime status enforcement.</li>
+            <li>Drove security and cost improvements, saving ~$1,000/month.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job" data-reveal>
+        <div class="job-meta"><span class="company">AWS Snow</span></div>
+        <div>
+          <div class="job-title">Software Engineer</div>
+          <ul>
+            <li>Extended Snow systems to run AWS Deep Learning workloads, increasing edge compute for disconnected environments.</li>
+            <li>Added AWS DataSync support for automated, accelerated replication from on-prem NFS shares and S3 to the cloud.</li>
+            <li>Built automated deployment systems to onboard marketplace services as edge compute devices.</li>
+            <li>Led deprecation of V1 data import/export to cut operational overhead.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job" data-reveal>
+        <div class="job-meta"><span class="company">Alexa Mobile</span></div>
+        <div>
+          <div class="job-title">Software Engineer</div>
+          <ul>
+            <li>Added text-to-speech accessibility support for Alexa chat on iOS.</li>
+            <li>Developed interactive UI animations for "Type with Alexa" to boost engagement.</li>
+            <li>Worked on internationalization for Alexa on iOS.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job" data-reveal>
+        <div class="job-meta">2020<span class="company">Amazon — Internship</span></div>
+        <div>
+          <div class="job-title">Software Engineering Intern</div>
+          <ul>
+            <li>Built a feature enabling customers to activate Alexa via voice or tap using SiriKit on iOS.</li>
+            <li>Integrated Alexa-specific commands for in-app routing, activated directly through Siri and Siri Suggestions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="stitch"><span class="eyebrow">Projects</span></div>
+    <h2 class="section-title">Some of what I've built</h2>
+    <p class="section-lede">A mix of side projects and the thing I'm building right now.</p>
+  </div>
+  <div class="wrap">
+    <div class="projects">
+      <div class="project featured" data-reveal>
+        <div>
+          <span class="project-tag">Currently building</span>
+        </div>
+        <div>
+          <h3>Ambara</h3>
+          <p>An AI-powered fashion assistant, currently in the experimentation phase. Looking for the right collaborators to help build it out.</p>
+          <span class="stack">AI / ML · Fashion Tech</span>
+        </div>
+      </div>
+
+      <div class="project" data-reveal>
+        <div>
+          <span class="project-tag">San Jose State University</span>
+        </div>
+        <div>
+          <h3>In-Sync</h3>
+          <p>A synchronous YouTube watch-party app supporting multiple clients in a secure session, with real-time chat, a queued playlist feature, and live audio/video via WebRTC.</p>
+          <span class="stack">React · TypeScript · Socket.io · WebRTC</span>
+          <br>
+          <a class="plink" href="https://github.com/hamsikapongubala" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project" data-reveal>
+        <div>
+          <span class="project-tag">San Jose State University</span>
+        </div>
+        <div>
+          <h3>MP3 Player</h3>
+          <p>An embedded MP3 player device with play/pause/skip/rewind controls, built on the SJ2 board with an LCD display, MP3 decoder, and speaker/headphone output. Ran on just 12% CPU across two FreeRTOS tasks.</p>
+          <span class="stack">FreeRTOS · C++ · Python · SPI/UART drivers</span>
+          <br>
+          <a class="plink" href="https://github.com/hamsikapongubala" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="stitch"><span class="eyebrow">Skills</span></div>
+    <h2 class="section-title">Tools I reach for</h2>
+    <div class="skills-grid" data-reveal>
+      <span class="skill-chip">Java</span>
+      <span class="skill-chip">AWS</span>
+      <span class="skill-chip">C / C++</span>
+      <span class="skill-chip">Scala</span>
+      <span class="skill-chip">Python</span>
+      <span class="skill-chip">Linux</span>
+      <span class="skill-chip">FreeRTOS</span>
+      <span class="skill-chip">Verilog HDL</span>
+      <span class="skill-chip">Swift</span>
+      <span class="skill-chip">Objective-C</span>
+      <span class="skill-chip">CSS</span>
+      <span class="skill-chip">JavaScript</span>
+      <span class="skill-chip">Git</span>
+      <span class="skill-chip">MySQL</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="stitch"><span class="eyebrow">Get in touch</span></div>
+    <h2 class="section-title">Let's talk</h2>
+    <p class="section-lede">Open to conversations about distributed systems, fashion tech, or Ambara specifically.</p>
+    <div class="contact-list">
+      <a href="https://linkedin.com/in/hamsika-pongubala" target="_blank" rel="noopener">linkedin.com/in/hamsika-pongubala</a>
+      <a href="https://github.com/hamsikapongubala" target="_blank" rel="noopener">github.com/hamsikapongubala</a>
+    </div>
+    <p class="footnote">Seattle, WA — built and hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
